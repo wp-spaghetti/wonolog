@@ -51,15 +51,15 @@ class PatternService
     /**
      * Get ignore patterns from environment or filters.
      *
-     * @return array<int, array{pattern: string, level: null|int, channel: null|string}>
+     * @return array<int, array{pattern: string, levelThreshold: null|int, channels: array<string>}>
      */
     public function getIgnorePatterns(): array
     {
         // Check if patterns are completely replaced via env
         $envPatterns = Environment::get('WONOLOG_IGNORE_PATTERNS');
         if (!empty($envPatterns)) {
-            $decoded = json_decode($envPatterns, true);
-            if (JSON_ERROR_NONE === json_last_error() && \is_array($decoded)) {
+            $decoded = $this->decodePatterns('WONOLOG_IGNORE_PATTERNS', $envPatterns);
+            if (null !== $decoded) {
                 return $this->validatePatterns($decoded);
             }
         }
@@ -67,8 +67,8 @@ class PatternService
         // Check if additional patterns are provided via env
         $additionalPatterns = Environment::get('WONOLOG_IGNORE_PATTERNS_ADDITIONAL');
         if (!empty($additionalPatterns)) {
-            $decoded = json_decode($additionalPatterns, true);
-            if (JSON_ERROR_NONE === json_last_error() && \is_array($decoded)) {
+            $decoded = $this->decodePatterns('WONOLOG_IGNORE_PATTERNS_ADDITIONAL', $additionalPatterns);
+            if (null !== $decoded) {
                 $defaults = $this->getDefaultIgnorePatterns();
                 $additional = $this->validatePatterns($decoded);
 
@@ -81,6 +81,30 @@ class PatternService
         $filtered = apply_filters('wonolog_ignore_patterns', $defaults);
 
         return \is_array($filtered) ? $this->validatePatterns($filtered) : $defaults;
+    }
+
+    /**
+     * Decode a JSON list of patterns, logging the reason when it is not usable.
+     *
+     * @return null|array<mixed>
+     */
+    private function decodePatterns(string $name, string $json): ?array
+    {
+        try {
+            $decoded = json_decode($json, true);
+            if (\is_array($decoded)) {
+                return $decoded;
+            }
+
+            $reason = 'array expected';
+        } catch (\JsonException $jsonException) {
+            $reason = $jsonException->getMessage();
+        }
+
+        // Use error_log, NOT do_action to avoid loops
+        error_log(\sprintf('Wonolog: %s ignored, invalid JSON: %s.', $name, $reason));
+
+        return null;
     }
 
     /**
