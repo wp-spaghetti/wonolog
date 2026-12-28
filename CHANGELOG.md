@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3](https://github.com/wp-spaghetti/wonolog/compare/v0.3.2...v0.3.3) (2026-12-28)
+
+### Bug Fixes
+
+* **patterns:** fall back when ignore patterns env vars hold invalid JSON ([88292b7](https://github.com/wp-spaghetti/wonolog/commit/88292b71751459ca3849ef6b2a0721b993c6aeb9))
+* **security:** redact sensitive query args in logged URLs ([0b92783](https://github.com/wp-spaghetti/wonolog/commit/0b927832eed72f5b17ed235c476395e63ae65610))
+
 ## [0.3.2](https://github.com/wp-spaghetti/wonolog/compare/v0.3.1...v0.3.2) (2026-10-12)
 
 ### Bug Fixes
