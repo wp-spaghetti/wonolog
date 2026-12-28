@@ -12,7 +12,6 @@ declare(strict_types=1);
  */
 
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 use Symfony\Component\Finder\Finder;
 
@@ -69,9 +68,6 @@ return static function (RectorConfig $rectorConfig) use ($safeConfig): void {
         SetList::CODING_STYLE,
         SetList::TYPE_DECLARATION,
         SetList::PRIVATIZATION,
-        SetList::NAMING,
-        SetList::INSTANCEOF,
-        SetList::EARLY_RETURN,
-        LevelSetList::UP_TO_PHP_81,
+        SetList::PHP_VERSION_BASED_SET,
     ]);
 };

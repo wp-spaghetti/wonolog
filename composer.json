@@ -39,7 +39,7 @@
   "require-dev": {
     "ergebnis/composer-normalize": "^2.48",
     "friendsofphp/php-cs-fixer": "^3.89",
-    "rector/rector": "^2.2",
+    "rector/rector": "^2.9",
     "wpify/scoper": "^3.2"
   },
   "autoload": {
