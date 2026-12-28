@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.4](https://github.com/wp-spaghetti/wonolog/compare/v0.3.3...v0.3.4) (2026-12-28)
+
+### Bug Fixes
+
+* **deps:** upgrade plugin-update-checker to 6.0 ([d45bfbf](https://github.com/wp-spaghetti/wonolog/commit/d45bfbff6034cbf4c2546ecd379e11e6098e5d05))
+
 ## [0.3.3](https://github.com/wp-spaghetti/wonolog/compare/v0.3.2...v0.3.3) (2026-12-28)
 
 ### Bug Fixes
