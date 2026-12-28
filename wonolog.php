@@ -31,7 +31,7 @@ namespace WpSpaghetti\Wonolog;
  */
 
 use WpSpaghetti\Deps\Inpsyde\Wonolog\Configurator;
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory; // @puc-remove
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory; // @puc-remove
 
 if (!\defined('WPINC')) {
     exit;
